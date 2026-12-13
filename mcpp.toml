@@ -1,12 +1,25 @@
-# opencaps: what the parts of a system provide and need, by name and level --
-# a program, its agent, a system, a component -- so that parts released apart
-# can tell whether they work together before they try. A specification: the
-# registry of names, their parsing and comparison, and a conformance check; it
-# depends on nothing but the standard library.
+# opencaps -- what the parts of a system provide and need, by name and level: a program, its
+# agent, a system, a component. Parts released apart tell whether they work together before
+# they try. The specification is SPEC.md; this package declares it in C++ modules (`opencaps`,
+# `opencaps.conformance`). Standard library only.
 [package]
-namespace = "luban"
-name      = "opencaps"
-version   = "0.1.0"
+namespace   = "openlifa"
+name        = "opencaps"
+version     = "0.2.0"
+description = "opencaps: named capabilities with levels, what a part provides and needs -- the specification and its C++ modules"
+license     = "Apache-2.0"
+authors     = ["OpenLifa"]
+repo        = "https://github.com/openlifa/opencaps"
 
 [targets.opencaps]
 kind = "lib"
+
+[build]
+sources = ["src/*.cppm", "src/*.cpp", "src/conformance/*.cppm", "src/conformance/*.cpp"]
+
+[test]
+programs = "directory"
+discover = ["tests/**/*.cpp"]
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"

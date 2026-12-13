@@ -1,0 +1,11 @@
+# opencaps' requirements: what SPEC.md promises ([ledger.requirements] of mtest.toml). A case
+# meets a requirement by stating its clause and passing; `mtest gate` fails on one no passing
+# case meets. What each promises is the comment above it.
+
+# a need is met by a provision of the same name at that level or above; an unknown name is not met
+# and is said so (the other side is newer); a mismatch names which side is too old (SPEC.md §3, §4)
+OPENCAPS-CHECK
+
+# every registered name is a valid name, its levels run from 1 without a gap, and a part's stated
+# provisions are registered names at registered levels (SPEC.md §5, §6)
+OPENCAPS-REGISTRY

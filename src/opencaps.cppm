@@ -6,11 +6,11 @@
 // what they have as a capability at a level. A need is met by the same name
 // at that level or higher; a name the checking side does not know is not met,
 // and that is said: the other side is newer.
-export module luban.opencaps;
+export module opencaps;
 
 import std;
 
-export namespace luban::opencaps {
+export namespace opencaps {
 
 inline constexpr std::string_view kVersion = "0.1";
 
@@ -57,4 +57,4 @@ std::vector<Verdict> check(std::span<const Need> needs, const Provides& provides
 // The unmet ones only.
 std::vector<Verdict> unmet(std::span<const Need> needs, const Provides& provides);
 
-}  // namespace luban::opencaps
+}  // namespace opencaps

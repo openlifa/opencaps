@@ -1,11 +1,11 @@
 // opencaps.conformance: what a part says it provides must hold (SPEC.md §6):
 // registered names at registered levels.
-export module luban.opencaps.conformance;
+export module opencaps.conformance;
 
 import std;
-import luban.opencaps;
+import opencaps;
 
-export namespace luban::opencaps::conformance {
+export namespace opencaps::conformance {
 
 struct Report {
     int held { 0 };
@@ -15,4 +15,4 @@ struct Report {
 
 Report check(const Provides& provides);
 
-}  // namespace luban::opencaps::conformance
+}  // namespace opencaps::conformance
