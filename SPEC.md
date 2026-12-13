@@ -66,6 +66,9 @@ is behind.
 | `display-virtual` | 1 | A desktop runs on a virtual display, and displays come and go on the bus (openhal 0.3) | luban | | Luban 2026.10.24.2 |
 | `frames-region` | 1 | A desktop's frames by reference, in memory both sides map (opensal 0.7 Region) | xdesk, opensal-wlr; the Luban OS app, luban | | Luban 2026.10.24.2 |
 | `desktop-control` | 1 | An agent drives a system's desktop on the bus only with the system's `desktop-control` grant (openbus 0.2 §9.4) | luban (the host's router) | | Luban 2026.10.24.2 |
+| `xlings-interface` | 1 | Interface A: capabilities over NDJSON (`xlings interface`), `subos_command` among them (interface protocol 1.9) | xlings | | xlings 2026.10.13.1 |
+| `xlings-interface` | 2 | Every read capability declares the records it emits (`x-records` in its `outputSchema`) and emits them; a read command's `--json` prints them (`installed_packages` for `list`) | xlings | | xlings (next) |
+| `presenter` | 1 | Interface B: an instance names its presenter; each change of its content is a numbered generation the presenter makes current, and a presenter that fails leaves the previous one in effect (opensubos §6.2, §6.3) | xlings | | xlings (next) |
 
 A machine's kernel provides its capabilities by its build configuration (the
 `config` file beside it, `CONFIG_<X>=y`); a machine that needs one its kernel
