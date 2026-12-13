@@ -59,6 +59,9 @@ UTest Opencaps__WhatAPartProvidesIsRegistered{"Opencaps.WhatAPartProvidesIsRegis
     expect(eq(cursor->package, "luban:cursors"));
     expect(eq(opencaps::known_level("tray-protocol"), 1));
     expect(eq(opencaps::known_level("app-capabilities"), 1));
+    // A package manager's interfaces (opensubos §6): xlings provides them, luban needs them.
+    expect(eq(opencaps::known_level("xlings-interface"), 2));
+    expect(eq(opencaps::known_level("presenter"), 1));
     const auto bad = opencaps::conformance::check({{"root-layout", 3}, {"made-up", 1}});
     expect(eq(bad.failed.size(), 2u));
 }};

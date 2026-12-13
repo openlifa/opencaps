@@ -5,7 +5,7 @@
 [package]
 namespace   = "openlifa"
 name        = "opencaps"
-version     = "0.2.0"
+version     = "0.3.0"
 description = "opencaps: named capabilities with levels, what a part provides and needs -- the specification and its C++ modules"
 license     = "Apache-2.0"
 authors     = ["OpenLifa"]

@@ -6,7 +6,7 @@ namespace opencaps {
 
 namespace {
 
-constexpr std::array<Level, 18> kRegistry{{
+constexpr std::array<Level, 21> kRegistry{{
     {"root-layout", 1, "a root's /usr is a link to its generation", "a system; luban, the Luban OS app"},
     {"root-layout", 2, "/usr is a mount point, its generation recorded in etc/xlings/usr", "a system; luban, the Luban OS app"},
     {"luban-manifest", 1, "a system package's manifest carries a luban object (settings, os, requires)", "luban"},
@@ -32,6 +32,12 @@ constexpr std::array<Level, 18> kRegistry{{
      "xdesk, opensal-wlr; the Luban OS app, luban"},
     {"desktop-control", 1, "an agent drives a system's desktop on the bus only with its desktop-control grant (openbus 0.2 §9.4)",
      "luban (the host's router)"},
+    // What a package manager that owns a scope's content answers (opensubos §6).
+    {"xlings-interface", 1, "interface A: capabilities over NDJSON (`xlings interface`), `subos_command` among them", "xlings"},
+    {"xlings-interface", 2, "every read capability declares its records (outputSchema x-records) and emits them; a read command's --json prints them",
+     "xlings"},
+    {"presenter", 1, "interface B: an instance names its presenter; each change is a numbered content generation the presenter makes current",
+     "xlings"},
 }};
 
 std::string_view trim_(std::string_view s) {
